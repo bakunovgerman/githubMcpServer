@@ -19,7 +19,7 @@ private val logger = LoggerFactory.getLogger("Main")
 
 fun main(args: Array<String>) {
     val mode = args.firstOrNull() ?: "stdio"
-    val githubToken = "***REMOVED***"
+    val githubToken = System.getenv("GITHUB_TOKEN")
 
     if (githubToken == null) {
         logger.warn("GITHUB_TOKEN environment variable not set. API rate limits will apply.")

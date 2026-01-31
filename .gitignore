@@ -35,7 +35,30 @@ nbdist/
 
 # Logs
 *.log
+logs/
 
-# Environment
+# Environment variables (ВАЖНО: токены должны быть здесь!)
 .env
 .env.local
+.env.*.local
+*.env
+
+# Secrets and tokens
+secrets.yml
+secrets.yaml
+config/secrets.yml
+config/secrets.yaml
+**/secrets/
+.secrets
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*~
+
+# Test output
+test-results/
+test-reports/
