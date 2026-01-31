@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "/Users/germanbakunov/Desktop/githubMcp/build/libs/githubMcp-1.0-SNAPSHOT.jar",
+        "stdio"
+      ],
+      "env": {
+        "GITHUB_TOKEN": "your_github_token_here"
+      }
+    }
+  }
+}
