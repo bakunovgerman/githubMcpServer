@@ -7,7 +7,22 @@
 ./gradlew build
 ```
 
-### Запуск (HTTP режим для тестирования)
+### 🌐 Запуск с Ngrok (публичный доступ)
+```bash
+# Установка Ngrok
+brew install ngrok/ngrok/ngrok
+
+# Настройка токена (один раз)
+ngrok config add-authtoken YOUR_TOKEN
+
+# Запуск всего одной командой
+./start_ngrok.sh
+
+# Тестирование через Ngrok
+./test_ngrok.sh https://your-ngrok-url.ngrok-free.app
+```
+
+### Запуск (HTTP режим для локального тестирования)
 ```bash
 ./gradlew run --args="http"
 # Сервер будет на http://localhost:8080
@@ -21,11 +36,14 @@ export GITHUB_TOKEN=your_token_here
 
 ### Тестирование
 ```bash
-# HTTP режим
+# HTTP режим (локально)
 ./test_mcp.sh
 
 # STDIO режим
 ./test_stdio.sh
+
+# Ngrok режим (публично)
+./test_ngrok.sh https://your-ngrok-url.ngrok-free.app
 ```
 
 ## Быстрые запросы (curl)
@@ -175,10 +193,67 @@ export GITHUB_TOKEN=your_token_here
 ./gradlew clean build --refresh-dependencies
 ```
 
+## Ngrok команды
+
+### Установка и настройка
+```bash
+# Установка
+brew install ngrok/ngrok/ngrok
+
+# Настройка токена
+ngrok config add-authtoken YOUR_TOKEN
+
+# Проверка версии
+ngrok version
+```
+
+### Запуск туннеля
+```bash
+# Базовый туннель
+ngrok http 8080
+
+# С базовой аутентификацией
+ngrok http 8080 --basic-auth="username:password"
+
+# Статический поддомен (платная версия)
+ngrok http 8080 --domain=myapp.ngrok.io
+
+# Выбор региона
+ngrok http 8080 --region=eu  # eu, us, ap, au, sa, jp, in
+```
+
+### Мониторинг
+```bash
+# Ngrok Web Interface
+open http://127.0.0.1:4040
+
+# Логи сервера
+tail -f mcp_server.log
+```
+
+### Примеры запросов к Ngrok URL
+```bash
+# Health check
+curl https://your-url.ngrok-free.app/health
+
+# Initialize MCP
+curl -X POST https://your-url.ngrok-free.app/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}'
+
+# List branches
+curl -X POST https://your-url.ngrok-free.app/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"list_branches","arguments":{"owner":"kotlin","repo":"kotlinx.coroutines"}}}'
+```
+
 ## Полезные ссылки
 
-- **Документация:** `README.md`
+- **Документация:** `README.md`, `README.ru.md`
 - **Быстрый старт:** `QUICKSTART.md`
+- **Ngrok за 3 минуты:** `QUICK_NGROK.md` ⚡
+- **Ngrok подробно:** `NGROK_SETUP.md`
+- **Примеры с Ngrok:** `NGROK_EXAMPLES.md`
 - **Примеры:** `EXAMPLES.md`
 - **Структура:** `PROJECT_STRUCTURE.md`
 

@@ -89,7 +89,18 @@ cd /Users/germanbakunov/Desktop/githubMcp
 
 ## 🎮 Использование
 
-### HTTP режим (для тестирования)
+### 🌐 Публичный доступ через Ngrok
+
+Хотите сделать сервер доступным из интернета? Используйте Ngrok!
+
+**⚡ Быстрый запуск:**
+```bash
+./start_ngrok.sh
+```
+
+Подробнее: **[QUICK_NGROK.md](QUICK_NGROK.md)** или **[NGROK_SETUP.md](NGROK_SETUP.md)**
+
+### HTTP режим (для локального тестирования)
 
 Запустите сервер:
 ```bash
@@ -202,12 +213,21 @@ code ~/Library/Application\ Support/Claude/claude_desktop_config.json
 
 ## 📚 Документация
 
+### Основная документация
 - **README.md** - Основная документация (на английском)
 - **QUICKSTART.md** - Быстрый старт
 - **EXAMPLES.md** - Детальные примеры использования API
 - **PROJECT_STRUCTURE.md** - Описание архитектуры проекта
 - **CHEATSHEET.md** - Шпаргалка с быстрыми командами
 - **VERSION.md** - История версий и планы развития
+
+### 🌐 Ngrok документация (публичный доступ)
+- **NGROK_RU.md** - 🇷🇺 Полное руководство на русском языке
+- **QUICK_NGROK.md** - ⚡ Быстрый старт за 3 минуты
+- **NGROK_SETUP.md** - Подробная инструкция (на английском)
+- **NGROK_EXAMPLES.md** - Примеры на Python, JS, Rust и др.
+- **NGROK_FAQ.md** - ❓ Часто задаваемые вопросы
+- **NGROK_README.md** - Краткий обзор
 
 ## 🛠️ Технологический стек
 
