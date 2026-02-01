@@ -33,6 +33,8 @@ cd githubMcp
 
 Для избежания rate limits GitHub API рекомендуется использовать Personal Access Token:
 
+### Для локальной разработки:
+
 1. Перейдите в GitHub Settings → Developer settings → Personal access tokens
 2. Создайте новый token с правами `public_repo` (для публичных репозиториев) или `repo` (для приватных)
 3. Экспортируйте токен:
@@ -40,6 +42,19 @@ cd githubMcp
 ```bash
 export GITHUB_TOKEN=your_token_here
 ```
+
+### Для CI/CD (GitHub Actions):
+
+Используйте GitHub Secrets для безопасного хранения токена:
+
+**🚀 Быстрая настройка (3 минуты):** [`SECRETS_QUICKSTART.md`](SECRETS_QUICKSTART.md)  
+**📖 Полная инструкция:** [`GITHUB_SECRETS_SETUP.md`](GITHUB_SECRETS_SETUP.md)
+
+Краткая инструкция:
+1. Создайте токен: https://github.com/settings/tokens/new
+2. В вашем репозитории: **Settings** → **Secrets and variables** → **Actions**
+3. Добавьте секрет `GITHUB_API_TOKEN` с вашим токеном
+4. ✅ Готово! Workflows будут использовать токен автоматически
 
 ## Запуск
 

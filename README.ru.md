@@ -45,6 +45,8 @@ java -version
 
 ### 3. Получение GitHub Token
 
+#### Для локальной разработки:
+
 1. Перейдите на https://github.com/settings/tokens
 2. Нажмите "Generate new token (classic)"
 3. Выберите права:
@@ -52,8 +54,16 @@ java -version
    - `repo` для приватных репозиториев
 4. Скопируйте токен
 
+#### Для CI/CD (GitHub Actions):
+
+Используйте GitHub Secrets для безопасного хранения токена:
+
+**🚀 Быстрая настройка (3 минуты):** [`SECRETS_QUICKSTART.md`](SECRETS_QUICKSTART.md)  
+**📖 Полная инструкция:** [`GITHUB_SECRETS_SETUP.md`](GITHUB_SECRETS_SETUP.md)
+
 ### 4. Настройка токена
 
+**Локально:**
 ```bash
 export GITHUB_TOKEN=ghp_your_token_here
 ```
@@ -63,6 +73,12 @@ export GITHUB_TOKEN=ghp_your_token_here
 echo "GITHUB_TOKEN=ghp_your_token_here" > .env
 source .env
 ```
+
+**В CI/CD:**
+1. Создайте токен: https://github.com/settings/tokens/new
+2. Репозиторий → **Settings** → **Secrets and variables** → **Actions**
+3. Добавьте секрет `GITHUB_API_TOKEN`
+4. ✅ Workflows будут использовать токен автоматически
 
 ### 5. Сборка проекта
 

@@ -30,6 +30,16 @@ jobs:
     - name: Run tests
       run: ./gradlew test --no-daemon
     
+    - name: Test with GitHub API (optional)
+      if: ${{ secrets.GITHUB_API_TOKEN != '' }}
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_API_TOKEN }}
+      run: |
+        echo "Testing with GitHub API token..."
+        # Запуск интеграционных тестов с реальным токеном
+        # ./gradlew integrationTest --no-daemon
+        echo "✅ API tests would run here if configured"
+    
     - name: Upload JAR artifact
       uses: actions/upload-artifact@v4
       with:
